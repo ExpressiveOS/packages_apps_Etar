@@ -372,7 +372,7 @@ public class Event implements Cloneable {
 
         e.hasAlarm = cEvents.getInt(PROJECTION_HAS_ALARM_INDEX) != 0;
 
-        e.status = cEvents.getInt(PROJECTION_STATUS_INDEX);
+        e.status = Utils.getEventStatus(cEvents, PROJECTION_STATUS_INDEX);
 
         // Check if this is a repeating event
         String rrule = cEvents.getString(PROJECTION_RRULE_INDEX);
@@ -504,19 +504,32 @@ public class Event implements Cloneable {
         drawStaggered = drawStaggered && !doAlldayEvents;
 
         long currentGroupEndMillis = -1;
+        int currentGroupEndDay = -1;
         for (Event event : eventsList) {
             // Process all-day events separately
             if (event.drawAsAllday() != doAlldayEvents)
                 continue;
 
-            if (!groupList.isEmpty() && event.getStartMillis() >= currentGroupEndMillis) {
+            boolean newGroup;
+            if (doAlldayEvents) {
+                newGroup = event.startDay > currentGroupEndDay;
+            } else {
+                newGroup = event.getStartMillis() >= currentGroupEndMillis;
+            }
+            if (!groupList.isEmpty() && newGroup) {
                 // This event is not part of the current group, start new group
                 computeGroupLayout(groupList, minimumDurationMillis, doAlldayEvents, drawStaggered);
                 groupList.clear();
             }
 
             groupList.add(event);
-            currentGroupEndMillis = Math.max(currentGroupEndMillis, event.getEndMillis());
+            if (doAlldayEvents) {
+                currentGroupEndDay = Math.max(currentGroupEndDay, event.endDay);
+            } else {
+                long eventEndMillis = Math.max(event.getEndMillis(),
+                        event.getStartMillis() + minimumDurationMillis);
+                currentGroupEndMillis = Math.max(currentGroupEndMillis, eventEndMillis);
+            }
         }
         computeGroupLayout(groupList, minimumDurationMillis, doAlldayEvents, drawStaggered);
     }

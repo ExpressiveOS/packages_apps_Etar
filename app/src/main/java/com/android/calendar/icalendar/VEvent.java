@@ -115,6 +115,9 @@ public class VEvent {
      * Returns the value of the requested event property or null if there isn't one
      */
     public String getProperty(String property) {
+        if (ORGANIZER.equalsIgnoreCase(property) && mOrganizer != null) {
+            return mOrganizer.mEmail;
+        }
         return mProperties.get(property);
     }
 
@@ -185,7 +188,9 @@ public class VEvent {
         // Enforce line length requirements
         sb = IcalendarUtils.enforceICalLineLength(sb);
 
-        sb.append(mOrganizer.getICalFormattedString());
+        if (mOrganizer != null) {
+            sb.append(mOrganizer.getICalFormattedString());
+        }
 
         // Add event Attendees
         for (Attendee attendee : mAttendees) {
@@ -238,8 +243,8 @@ public class VEvent {
         parse.append(currentLine);
         while (iter.hasNext()) {
             String line = iter.next();
-            if (line.startsWith(" ")) {
-                parse.append(line.replaceFirst(" ", ""));
+            if (line.startsWith(" ") || line.startsWith("\t")) {
+                parse.append(line.substring(1));
             } else {
                 iter.previous();
                 break;

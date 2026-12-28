@@ -151,6 +151,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
     Button mRruleButton;
     Spinner mAvailabilitySpinner;
     Spinner mAccessLevelSpinner;
+    Spinner mEventStatusSpinner;
     RadioGroup mResponseRadioGroup;
     TextView mTitleTextView;
     AutoCompleteTextView mLocationTextView;
@@ -205,6 +206,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
     private ArrayList<Integer> mAvailabilityValues;
     private ArrayList<String> mAvailabilityLabels;
     private ArrayList<String> mAccessLabels;
+    private ArrayList<Integer> mEventStatusValues;
     private ArrayList<String> mOriginalAvailabilityLabels;
     private ArrayAdapter<String> mAvailabilityAdapter;
     private ArrayAdapter<String> mAccessAdapter;
@@ -262,6 +264,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
         mRruleButton = (Button) view.findViewById(R.id.rrule);
         mAvailabilitySpinner = (Spinner) view.findViewById(R.id.availability);
         mAccessLevelSpinner = (Spinner) view.findViewById(R.id.visibility);
+        mEventStatusSpinner = (Spinner) view.findViewById(R.id.event_status);
         mCalendarSelectorGroupBackground = view.findViewById(R.id.calendar_selector_group_background);
         mRemindersGroup = view.findViewById(R.id.reminder_items_container);
         mResponseGroup = view.findViewById(R.id.response_group);
@@ -646,8 +649,14 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             String defaultCalendar = calendarOwner + "/" + calendarName;
             Utils.setSharedPreference(
                     mActivity, GeneralPreferences.KEY_DEFAULT_CALENDAR, defaultCalendar);
+            if (TextUtils.isEmpty(mModel.mOrganizer)
+                    || mModel.mOwnerAccount == null
+                    || mModel.mOrganizer.equalsIgnoreCase(mModel.mOwnerAccount)) {
+                mModel.mOrganizer = calendarOwner;
+                mModel.mOrganizerDisplayName = calendarOwner;
+            }
             mModel.mOwnerAccount = calendarOwner;
-            mModel.mOrganizer = calendarOwner;
+            mModel.mIsOrganizer = calendarOwner.equalsIgnoreCase(mModel.mOrganizer);
             mModel.mCalendarId = mCalendarsCursor.getLong(EditEventHelper.CALENDARS_INDEX_ID);
         }
 
@@ -704,6 +713,8 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
         // TODO set correct availability value
         mModel.mAvailability = mAvailabilityValues.get(mAvailabilitySpinner
                 .getSelectedItemPosition());
+        mModel.mEventStatus = mEventStatusValues.get(mEventStatusSpinner
+                .getSelectedItemPosition());
 
         // rrrule
         // If we're making an exception we don't want it to be a repeating
@@ -725,6 +736,34 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
         mAccessAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         mAccessLevelSpinner.setAdapter(mAccessAdapter);
         mAccessLevelSpinner.setSelection(mModel.mAccessLevel);
+    }
+
+    private void prepareEventStatus() {
+        Resources r = mActivity.getResources();
+        mEventStatusValues = loadIntegerArray(r, R.array.event_status_values);
+        ArrayList<String> labels = loadStringArray(r, R.array.event_status);
+        // The CalendarProvider cannot reset an existing status to NULL, so only offer
+        // "no status" for new events and events that don't have a status yet.
+        if (mModel.mUri != null && mModel.mEventStatus != CalendarEventModel.EVENT_STATUS_NONE) {
+            int noneIndex = mEventStatusValues.indexOf(CalendarEventModel.EVENT_STATUS_NONE);
+            mEventStatusValues.remove(noneIndex);
+            labels.remove(noneIndex);
+        }
+        // Canceled recurring events and exceptions are not shown by the CalendarProvider
+        if (!mModel.canBeCanceled() && mModel.mEventStatus != Events.STATUS_CANCELED) {
+            int canceledIndex = mEventStatusValues.indexOf(Events.STATUS_CANCELED);
+            mEventStatusValues.remove(canceledIndex);
+            labels.remove(canceledIndex);
+        }
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(mActivity,
+                R.layout.simple_spinner_item, labels);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        mEventStatusSpinner.setAdapter(adapter);
+
+        int statusIndex = mEventStatusValues.indexOf(mModel.mEventStatus);
+        if (statusIndex != -1) {
+            mEventStatusSpinner.setSelection(statusIndex);
+        }
     }
 
     private void prepareAvailability() {
@@ -770,6 +809,9 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
         // is mostly relevant for "methods", since we shouldn't have any "minutes" values in a
         // new event that aren't in the default set.
         mReminderMinuteValues = loadIntegerArray(r, R.array.reminder_minutes_values);
+        if (!mReminderMinuteValues.contains(EventViewUtils.CUSTOM_SELECTION_VALUE)) {
+            mReminderMinuteValues.add(EventViewUtils.CUSTOM_SELECTION_VALUE);
+        }
         mReminderMinuteLabels = EventViewUtils.constructReminderLabelsFromValues(mActivity,
                 mReminderMinuteValues, false);
         mReminderMethodValues = loadIntegerArray(r, R.array.reminder_methods_values);
@@ -939,6 +981,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
         prepareReminders();
         prepareAvailability();
         prepareAccess();
+        prepareEventStatus();
 
         View reminderAddButton = mView.findViewById(R.id.reminder_add);
         View.OnClickListener addReminderOnClickListener = new View.OnClickListener() {
@@ -969,7 +1012,12 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             mView.findViewById(R.id.organizer).setVisibility(View.GONE);
             mOrganizerGroup.setVisibility(View.GONE);
         } else {
-            ((TextView) mView.findViewById(R.id.organizer)).setText(model.mOrganizerDisplayName);
+            mView.findViewById(R.id.organizer_label).setVisibility(View.VISIBLE);
+            mView.findViewById(R.id.organizer).setVisibility(View.VISIBLE);
+            mOrganizerGroup.setVisibility(View.VISIBLE);
+            String displayName = !TextUtils.isEmpty(model.mOrganizerDisplayName)
+                    ? model.mOrganizerDisplayName : model.mOrganizer;
+            ((TextView) mView.findViewById(R.id.organizer)).setText(displayName);
         }
 
         if (model.mLocation != null) {
@@ -1326,23 +1374,11 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
      * reminder time and method.
      */
     private void addReminder() {
-        // TODO: when adding a new reminder, make it different from the
-        // last one in the list (if any).
-        if (mDefaultReminderMinutes == GeneralPreferences.NO_REMINDER) {
-            EventViewUtils.addReminder(mActivity, mScrollView, this, mReminderItems,
-                    mReminderMinuteValues, mReminderMinuteLabels,
-                    mReminderMethodValues, mReminderMethodLabels,
-                    ReminderEntry.valueOf(GeneralPreferences.REMINDER_DEFAULT_TIME),
-                    mModel.mCalendarMaxReminders, null);
-        } else {
-            EventViewUtils.addReminder(mActivity, mScrollView, this, mReminderItems,
-                    mReminderMinuteValues, mReminderMinuteLabels,
-                    mReminderMethodValues, mReminderMethodLabels,
-                    ReminderEntry.valueOf(mDefaultReminderMinutes),
-                    mModel.mCalendarMaxReminders, null);
-        }
+        EventViewUtils.showAddReminderDialog(mActivity, mView, this, mReminderItems,
+                mReminderMinuteValues, mReminderMinuteLabels,
+                mReminderMethodValues, mReminderMethodLabels,
+                mModel.mCalendarMaxReminders, null);
         updateRemindersVisibility(mReminderItems.size());
-        EventViewUtils.updateAddReminderButton(mView, mReminderItems, mModel.mCalendarMaxReminders);
     }
 
     // From com.google.android.gm.ComposeActivity
@@ -1500,13 +1536,19 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             return;
         }
 
+        // an event color equal to the old calendar's color is not a custom color
+        boolean usesCalendarColor = mModel.isEventColorInitialized()
+                && mModel.isCalendarColorInitialized()
+                && mModel.getEventColor() == mModel.getCalendarColor();
+
         mModel.mCalendarId = c.getLong(EditEventHelper.CALENDARS_INDEX_ID);
         EditEventHelper.setModelFromCalendarCursor(mModel, c, mActivity);
         // ensure model is up to date so that reminders don't get lost on calendar change
         fillModelFromUI();
 
         // try to find the event color in the new calendar, remove it otherwise
-        if (mModel.isEventColorInitialized() && mModel.getCalendarEventColors() != null) {
+        if (!usesCalendarColor && mModel.isEventColorInitialized()
+                && mModel.getCalendarEventColors() != null) {
             Arrays.stream(mModel.getCalendarEventColors())
                     .filter(color -> color == mModel.getEventColor())
                     .findFirst()
@@ -1527,6 +1569,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
         prepareReminders();
         prepareAvailability();
         prepareAccess();
+        prepareEventStatus();
     }
 
     /**

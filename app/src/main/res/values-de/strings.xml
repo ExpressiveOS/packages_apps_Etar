@@ -17,8 +17,8 @@
     <string name="when_label" msgid="894636567327261599">"Wann"</string>
     <string name="today" msgid="8577375020252453006">"Heute"</string>
     <string name="tomorrow" msgid="614434811813859237">"Morgen"</string>
-    <string name="today_at_time_fmt" msgid="1981279213130049736">"Heute, <xliff:g id="TIME_INTERVAL">%s</xliff:g>"</string>
-    <string name="tomorrow_at_time_fmt" msgid="1330779112841767432">"Morgen, <xliff:g id="TIME_INTERVAL">%s</xliff:g>"</string>
+    <string name="today_at_time_fmt" msgid="1981279213130049736">Heute um <xliff:g id="time_interval">%s</xliff:g></string>
+    <string name="tomorrow_at_time_fmt" msgid="1330779112841767432">Morgen um <xliff:g id="time_interval">%s</xliff:g></string>
     <string name="date_time_fmt" msgid="1642972650061946484"><xliff:g id="date">%1$s</xliff:g>, <xliff:g id="time_interval">%2$s</xliff:g></string>
     <string name="no_title_label" msgid="302177118061368042">"(Kein Titel)"</string>
     <plurals name="Nminutes">
@@ -57,7 +57,7 @@
     <string name="event_delete" msgid="2386667193277770442">"Termin löschen"</string>
     <string name="goto_today" msgid="9162136434410891230">"Heute"</string>
     <string name="menu_preferences" msgid="9120238479503233925">"Einstellungen"</string>
-    <string name="search" msgid="550656004486017426">"Suche"</string>
+    <string name="search" msgid="550656004486017426">Suchen</string>
     <string name="hide_controls" msgid="830320505938520882">"Steuerelemente aus"</string>
     <string name="show_controls" msgid="715520586028062621">"Steuerelemente ein"</string>
     <string name="select_synced_calendars_button" msgid="8890542984949996251">"Zu synchronisierende Kalender"</string>
@@ -71,7 +71,7 @@
     <string name="creating_event_with_guest" msgid="5758688413124191931">"Einladungen werden gesendet."</string>
     <string name="saving_event_with_guest" msgid="9184584438475689577">"Updates werden gesendet."</string>
     <string name="create_event_dialog_save" msgid="1080859798521717414">"Speichern"</string>
-    <string name="alert_title" msgid="7869592820853066853">"Benachrichtigungen"</string>
+    <string name="alert_title" msgid="7869592820853066853">Kalenderbenachrichtigungen</string>
     <string name="event_info_title" msgid="56024222340421620">"Termin anzeigen"</string>
     <string name="event_info_title_invite" msgid="9160326363769403865">"Einladung zu einer Besprechung"</string>
     <string name="edit_event_all_day_label" msgid="6200181113992136073">"Ganztägig"</string>
@@ -114,9 +114,9 @@
     <string name="agenda_today" msgid="5965841338467422191">Heute, <xliff:g id="date">%1$s</xliff:g></string>
     <string name="agenda_yesterday" msgid="4170964206728599693">Gestern, <xliff:g id="date">%1$s</xliff:g></string>
     <string name="agenda_tomorrow" msgid="3893625470780723605">Morgen, <xliff:g id="date">%1$s</xliff:g></string>
-    <string name="loading" msgid="3772533493214331230">Wird geladen…</string>
-    <string name="show_older_events" msgid="5140647493681439926">"Antippen für Termine vor dem <xliff:g id="OLDEST_SEARCH_RANGE">%1$s</xliff:g>"</string>
-    <string name="show_newer_events" msgid="2604638815440163080">"Antippen für Termine nach dem <xliff:g id="NEWEST_SEARCH_RANGE">%1$s</xliff:g>"</string>
+    <string name="loading" msgid="3772533493214331230">Wird geladen …</string>
+    <string name="show_older_events" msgid="5140647493681439926">Antippen zum Ansehen von Terminen vor dem <xliff:g id="oldest_search_range">%1$s</xliff:g></string>
+    <string name="show_newer_events" msgid="2604638815440163080">Antippen zum Ansehen von Terminen nach dem <xliff:g id="newest_search_range">%1$s</xliff:g></string>
     <string name="search_title" msgid="8898015280250716254">"In meinen Kalendern suchen"</string>
     <string name="edit_event_label" msgid="7413222956349977161">"Details"</string>
     <string name="edit_label" msgid="8934331258435656534">"Bearbeiten"</string>
@@ -126,19 +126,19 @@
     <string name="dismiss_all_label" msgid="1834400025868091301">"Alle schließen"</string>
     <string name="snooze_label" msgid="1515893621063224666">"Später erinnern"</string>
     <string name="does_not_repeat" msgid="1877681921029738999">"Einmaliger Termin"</string>
-    <string name="endByDate" msgid="7654221304929538201">", bis <xliff:g id="DATE">%s</xliff:g>"</string>
+    <string name="endByDate" msgid="7654221304929538201">; bis <xliff:g id="date">%s</xliff:g></string>
     <plurals name="endByCount">
-        <item quantity="one" msgid="3727754565990691816">", ein Mal"</item>
-        <item quantity="other" msgid="4855496837834652446">", <xliff:g id="NUMBER">%d</xliff:g> Mal"</item>
+        <item quantity="one">; ein Mal</item>
+        <item quantity="other">; <xliff:g id="number">%d</xliff:g> Mal</item>
     </plurals>
     <plurals name="daily">
-        <item quantity="one" msgid="5169052946627480942">"Täglich"</item>
-        <item quantity="other" msgid="5455230727715859264">"Alle <xliff:g id="NUMBER">%d</xliff:g> Tage"</item>
+        <item quantity="one">Täglich</item>
+        <item quantity="other">Alle <xliff:g id="number">%d</xliff:g> Tage</item>
     </plurals>
     <string name="every_weekday" msgid="5896574838353902978">"Jeden Werktag (Mo. - Fr.)"</string>
     <plurals name="weekly">
-        <item quantity="one" msgid="5463021019301453273">"Wöchentlich am <xliff:g id="DAYS_OF_WEEK">%2$s</xliff:g>"</item>
-        <item quantity="other" msgid="2857390143157377867">"Alle <xliff:g id="NUMBER">%1$d</xliff:g> Wochen am <xliff:g id="DAYS_OF_WEEK">%2$s</xliff:g>"</item>
+        <item quantity="one">Wöchentlich am <xliff:g id="days_of_week">%2$s</xliff:g></item>
+        <item quantity="other">Alle <xliff:g id="number">%1$d</xliff:g> weeks on <xliff:g id="days_of_week">%2$s</xliff:g></item>
     </plurals>
     <string name="monthly" msgid="4587116285383048586">"Monatlich"</string>
     <string name="yearly_plain" msgid="3652692085322162449">"Jährlich"</string>
@@ -149,7 +149,7 @@
     <string name="new_event_dialog_label" msgid="7553105224561147916">"Neuer Termin"</string>
     <string name="new_event_dialog_option" msgid="6154657379574669371">"Neuer Termin"</string>
     <string name="delete_this_event_title" msgid="518402946676919384">"Diesen Termin löschen?"</string>
-    <string name="delete_recurring_event_title" msgid="5609046778422180206">"<xliff:g id="EVENTTITLE">%s</xliff:g> löschen?"</string>
+    <string name="delete_recurring_event_title" msgid="5609046778422180206"><xliff:g id="eventtitle">%s</xliff:g> löschen?</string>
     <string name="change_response_title" msgid="7704714776070974984">"Antwort ändern"</string>
     <string name="preferences_title" msgid="8045855493262131773">"Einstellungen"</string>
     <string name="preferences_general_title" msgid="2069075513760573117">"Einstellungen für Kalenderansicht"</string>
@@ -164,8 +164,8 @@
     <string name="preferences_alerts_vibrateWhen_title" msgid="8731372580674292759">"Vibration"</string>
     <string name="preferences_alerts_ringtone_title" msgid="1849706055052358346">"Töne"</string>
     <string name="preferences_alerts_popup_title" msgid="6643468203670475296">"Pop-up-Benachrichtigung"</string>
-    <string name="preferences_default_reminder_title" msgid="5188861433342733905">"Standard-Erinnerungszeit"</string>
-    <string name="preferences_default_reminder_dialog" msgid="2490348857239323412">"Standard-Erinnerungszeit"</string>
+    <string name="preferences_default_reminder_title" msgid="5188861433342733905">Standarderinnerungszeit</string>
+    <string name="preferences_default_reminder_dialog" msgid="2490348857239323412">Standarderinnerungszeit</string>
     <string name="preferences_default_reminder_default" msgid="2903884416749959435">"10"</string>
     <string name="preferences_use_home_tz_title" msgid="5597546849968598210">"Heimatzeitzone beibehalten"</string>
     <string name="preferences_use_home_tz_descrip" msgid="4835375381297413746">"Zeigt unterwegs Kalender-/Terminzeiten in Heimatzeitzone"</string>
@@ -181,7 +181,7 @@
     <string name="preferences_reminders_responded_label" msgid="1196570678238475838">"Erinnerungen überspringen"</string>
     <string name="preferences_reminders_responded_dialog" msgid="1873289128793828352">"Erinnerungen überspringen"</string>
     <string name="copy_db" msgid="437691290566699292">"Datenbank senden"</string>
-    <string name="directory_searching_fmt" msgid="1232037509095606687">"<xliff:g id="DOMAIN">%s</xliff:g> wird durchsucht…"</string>
+    <string name="directory_searching_fmt" msgid="1232037509095606687"><xliff:g id="domain">%s</xliff:g> wird durchsucht …</string>
     <string name="accessibility_remove_attendee" msgid="7082751172654698863">"Teilnehmer entfernen"</string>
     <string name="accessibility_pick_start_date" msgid="3926641487042699037">"Startdatum"</string>
     <string name="accessibility_pick_start_time" msgid="4913428100936555149">"Startzeit"</string>
@@ -197,11 +197,11 @@
     <string name="accessibility_reminder_type" msgid="5339120699701437227">"Art der Erinnerung"</string>
     <string name="accessibility_reminder_showmeas" msgid="6669129015980006570">"Mein Status"</string>
     <string name="accessibility_reminder_privacy" msgid="8669288484484022771">"Datenschutz"</string>
-    <string name="day_view_new_event_hint" msgid="2131483437911536229">"+ neuer Termin"</string>
-    <string name="template_announce_item_index" msgid="4067877800670753110">Termin <xliff:g id="ITEM_INDEX">%1$s</xliff:g> von <xliff:g id="ITEM_COUNT">%2$s</xliff:g>.</string>
+    <string name="day_view_new_event_hint" msgid="2131483437911536229">+ Neuer Termin</string>
+    <string name="template_announce_item_index" msgid="4067877800670753110">Termin <xliff:g id="item_index">%1$s</xliff:g> von <xliff:g id="item_count">%2$s</xliff:g>.</string>
     <plurals name="Nevents">
-        <item quantity="one">1 Ereignis</item>
-        <item quantity="other"><xliff:g id="count">%d</xliff:g> Ereignisse</item>
+        <item quantity="one">1 Termin</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> Termine</item>
     </plurals>
     <plurals name="N_remaining_events">
         <item quantity="one">+1 Termin</item>
@@ -225,34 +225,34 @@
         <item quantity="other">Alle <xliff:g id="count">%d</xliff:g> Jahre</item>
     </plurals>
     <string name="recurrence_month_pattern_by_day" msgid="4400107556121003459">"am gleichen Tag des Monats"</string>
-    <string name="recurrence_end_continously" msgid="6898950241634912991">"Dauerhaft"</string>
-    <string name="recurrence_end_date_label" msgid="4142791438636994952">"Bis zu bestimmtem Datum"</string>
-    <string name="recurrence_end_date" msgid="3693751578164711701">"Bis <xliff:g id="DATE">%s</xliff:g>"</string>
-    <string name="recurrence_end_count_label" msgid="1233883668293087977">"Mehrere Wiederholungen"</string>
+    <string name="recurrence_end_continously" msgid="6898950241634912991">Unbegrenzt</string>
+    <string name="recurrence_end_date_label" msgid="4142791438636994952">Bis zu einem Datum</string>
+    <string name="recurrence_end_date" msgid="3693751578164711701">Bis <xliff:g id="date">%s</xliff:g></string>
+    <string name="recurrence_end_count_label" msgid="1233883668293087977">Für eine Anzahl Termine</string>
     <plurals name="recurrence_end_count">
-        <item quantity="one"><xliff:g id="EVENT_COUNT">%d</xliff:g>-einmal</item>
-        <item quantity="other"><xliff:g id="EVENT_COUNT">%d</xliff:g>-male</item>
+        <item quantity="one">Für <xliff:g id="event_count">%d</xliff:g> Termin</item>
+        <item quantity="other">Für <xliff:g id="event_count">%d</xliff:g> Termine</item>
     </plurals>
     <string name="acessibility_recurrence_choose_end_date_description" msgid="5899029840837836711">"Enddatum ändern"</string>
     <string name="preferences_theme">"Darstellung"</string>
     <string name="preferences_dark_theme">"Dunkel"</string>
     <string name="preferences_light_theme">"Hell"</string>
-    <string name="preferences_days_per_week_dialog">"Anzahl Tage pro Woche"</string>
-    <string name="preferences_days_per_week_title">"Anzahl Tage pro Woche"</string>
+    <string name="preferences_days_per_week_dialog">Tage pro Woche</string>
+    <string name="preferences_days_per_week_title">Tage pro Woche</string>
     <string name="goto_date">Gehe zu…</string>
     <string name="default_start_last">Letzte aktive Ansicht</string>
     <string name="default_start_title">Standardansicht</string>
     <string name="error_generating_ics">Fehler. Der Termin konnte nicht geteilt werden</string>
-    <string name="calendar_permission_not_granted">Erforderliche Berechtigungen wurden verweigert, aktivieren Sie sie über Einstellungen der App, um Termine zu bearbeiten</string>
+    <string name="calendar_permission_not_granted">Erforderliche Berechtigungen wurden verweigert. Bitte in den Einstellungen aktivieren, um Termine zu bearbeiten</string>
     <string name="no_map">Keine Karten gefunden</string>
     <string name="share_label">Teilen</string>
-    <string name="user_rejected_calendar_write_permission">Etar benötigt Lese- und Schreibrechte für den Kalender, um richtig zu funktionieren. Bitte versuchen Sie es erneut.</string>
-    <string name="cal_share_intent_title">Sende Termin an:</string>
-    <string name="cal_pick_ics">Wähle die zu importierende Datei</string>
+    <string name="user_rejected_calendar_write_permission">Etar benötigt Lese- und Schreibberechtigungen für den Kalender, um ordnungsgemäß zu funktionieren. Bitte erneut versuchen.</string>
+    <string name="cal_share_intent_title">Termin senden an:</string>
+    <string name="cal_pick_ics">Zu importierende Datei auswählen</string>
     <string name="cal_nothing_to_import">Nichts zu importieren</string>
-    <string name="cal_import_menu_title">Importiere Termin</string>
-    <string name="cal_import_error_msg">Import zum Kalender ist fehlgeschlagen</string>
-    <string name="cal_import_error_date_msg">Datum konnte nicht erkannt werden: %s</string>
+    <string name="cal_import_menu_title">Termin importieren</string>
+    <string name="cal_import_error_msg">Importieren in den Kalender fehlgeschlagen</string>
+    <string name="cal_import_error_date_msg">Angegebenes Datum konnte nicht erkannt werden: %s</string>
     <string name="cal_export_succ_msg">Termin erfolgreich exportiert</string>
     <string name="cal_export_event_title">Termin exportieren</string>
     <string name="rsvp_accepted">Zugesagt.</string>
@@ -264,24 +264,24 @@
     <string name="visibility_private">Privat</string>
     <string name="visibility_public">Öffentlich</string>
     <string name="visibility_confidential">Vertraulich</string>
-    <string name="preferences_color">Primäre Farbe</string>
-    <string name="preferences_default_event_duration_title">Standard-Termindauer</string>
+    <string name="preferences_color">Primärfarbe</string>
+    <string name="preferences_default_event_duration_title">Standardtermindauer</string>
     <string name="zero_minutes">0 Minuten</string>
     <string name="fifteen_minutes">15 Minuten</string>
     <string name="thirty_minutes">30 Minuten</string>
     <string name="one_hour">1 Stunde</string>
     <string name="two_hours">2 Stunden</string>
     <string name="one_and_a_half_hours">1,5 Stunden</string>
-    <string name="preferences_color_pick">Primäre Farbe</string>
-    <string name="preferences_alerts_custom_snooze_delay_title">Erinnerungs-Wiederholungszeit</string>
+    <string name="preferences_color_pick">Primärfarbe</string>
+    <string name="preferences_alerts_custom_snooze_delay_title">Schlummerdauer für Erinnerungen abfragen</string>
     <string name="preferences_alerts_custom_snooze_delay_summary_on">Jedesmal nach Verzögerung fragen, wenn später erinnert werden soll</string>
-    <string name="preferences_alerts_custom_snooze_delay_summary_off">Immer nach Standardzeit erinnern</string>
-    <string name="snooze_delay_dialog_title">Stelle die Schlummerverzögerung ein</string>
-    <string name="preferences_default_snooze_delay_title">Standard-Wiederholungszeit</string>
-    <string name="preferences_default_snooze_delay_dialog">Standard-Schlummverzögerung</string>
+    <string name="preferences_alerts_custom_snooze_delay_summary_off">Immer Standardschlummerdauer verwenden</string>
+    <string name="snooze_delay_dialog_title">Schlummerdauer festlegen</string>
+    <string name="preferences_default_snooze_delay_title">Standardschlummerzeit</string>
+    <string name="preferences_default_snooze_delay_dialog">Standardschlummerdauer</string>
     <string name="view_settings">Ansichtseinstellungen</string>
-    <string name="preferences_month_view_portrait">Monatsansicht (Portrait)</string>
-    <string name="preferences_month_view_landscape">Monatsansicht (Landscape)</string>
+    <string name="preferences_month_view_portrait">Monatsansicht (Hochformat)</string>
+    <string name="preferences_month_view_landscape">Monatsansicht (Querformat)</string>
     <string name="display_options">Anzeigeoptionen</string>
     <string name="display_time">Zeit anzeigen</string>
     <string name="display_location">Ort anzeigen</string>
@@ -292,34 +292,32 @@
     <string name="maximum_number_of_lines">Maximale Zeilenanzahl pro Kalendereintrag</string>
     <string name="foreground_notification_channel_name">Aufgaben im Hintergrund</string>
     <string name="foreground_notification_channel_description">Benachrichtigungen sind für die interne Synchronisierung erforderlich. Du kannst diesen Kanal sicher ausblenden.</string>
-    <string name="cal_import_error_time_zone_msg">Zeitzone konnte nicht erkannt werden: %s</string>
+    <string name="cal_import_error_time_zone_msg">Angegebene Zeitzone konnte nicht erkannt werden: %s</string>
     <string name="preferences_calendar_account">%1$s Konto</string>
     <string name="preferences_calendar_delete">Kalender löschen</string>
     <string name="preferences_calendar_display_name">Name ändern</string>
     <string name="preferences_calendar_color">Farbe</string>
     <string name="preferences_calendar_visible">Termine anzeigen</string>
-    <string name="preferences_calendar_synchronize">Kalender synchronisieren</string>
+    <string name="preferences_calendar_synchronize">Diesen Kalender synchronisieren</string>
     <string name="preferences_list_calendar_summary_sync_off">Nicht synchronisiert</string>
     <string name="preferences_list_calendar_summary_invisible">Termine werden nicht angezeigt</string>
     <string name="preferences_list_general">Allgemeine Einstellungen</string>
-    <string name="preferences_list_add_offline">Offline-Kalender hinzufügen</string>
-    <string name="preferences_list_add_offline_title">Offline-Kalender hinzufügen</string>
-    <string name="preferences_list_add_offline_error_empty">Geben Sie einen Kalendernamen ein!</string>
-    <string name="preferences_list_add_offline_message">Offline-Kalender sind NICHT mit einem Cloud-Service synchronisiert und nur auf deinem Telefon verfügbar.</string>
+    <string name="preferences_list_add_offline">Lokalen Kalender hinzufügen</string>
+    <string name="preferences_list_add_offline_title">Lokalen Kalender hinzufügen</string>
+    <string name="preferences_list_add_offline_error_empty">Bitte einen Kalendernamen eingeben!</string>
+    <string name="preferences_list_add_offline_message">Lokale Kalender werden NICHT mit einem Clouddienst synchronisiert und sind nur auf diesem Gerät verfügbar.</string>
     <string name="preferences_list_add_offline_button">Kalender hinzufügen</string>
     <string name="preferences_list_add_offline_name">Name</string>
     <string name="preferences_list_add_offline_cancel">Abbrechen</string>
     <string name="preferences_calendar_color_warning_title">Warnung</string>
     <string name="preferences_calendar_color_warning_button">Ich verstehe</string>
-    <string name="preferences_calendar_delete_message">Willst du diesen Kalender wirklich löschen\?</string>
+    <string name="preferences_calendar_delete_message">Diesen Kalender wirklich löschen?</string>
     <string name="preferences_calendar_delete_delete">Kalender löschen</string>
     <string name="preferences_calendar_delete_cancel">Abbrechen</string>
     <string name="preferences_menu_about">Über Etar</string>
-    <string name="offline_account_name">Offline-Kalender</string>
-    <string name="preferences_calendar_color_warning_message">Die Änderung der Farbe kann zurückgesetzt werden, wenn der Kalender erneut synchronisiert wird.
-\n
-\nIn DAVx⁵ kann \'Kalenderfarben verwalten\' deaktiviert werden, um dies zu verhindern.</string>
-    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Teile davon © 2005-<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
+    <string name="offline_account_name">Lokaler Kalender</string>
+    <string name="preferences_calendar_color_warning_message">Die Änderung der Farbe kann zurückgesetzt werden, wenn der Kalender erneut synchronisiert wird. \n \nIn DAVx⁵ kann „Kalenderfarben verwalten“ deaktiviert werden, um dies zu verhindern.</string>
+    <string name="app_copyright">© 2015-<xliff:g>%1$s</xliff:g> The Etar Project. Teile davon © 2005–<xliff:g>%1$s</xliff:g> The Android Open Source Project.</string>
     <string name="authors">Autoren</string>
     <string name="changelog">Änderungsübersicht</string>
     <string name="license">Lizenz</string>
@@ -328,7 +326,7 @@
     <string name="preferences_calendar_account_local">Lokaler Kalender</string>
     <string name="preferences_calendar_configure_account">Kalender in %1$s konfigurieren</string>
     <string name="preferences_calendar_number_of_events">%1$d Termine</string>
-    <string name="preferences_calendar_info_category">Kalender Information</string>
+    <string name="preferences_calendar_info_category">Kalenderinformationen</string>
     <string name="seven_days">7 Tage</string>
     <string name="six_days">6 Tage</string>
     <string name="five_days">5 Tage</string>
@@ -341,7 +339,7 @@
     <string name="preferences_pure_black_night_mode">Rein schwarzer Nachtmodus</string>
     <string name="no_reminder_label">Keine</string>
     <string name="foreground_notification_title">Neue Erinnerungen planen…</string>
-    <string name="after_start_of_event">Nach Beginn</string>
+    <string name="after_start_of_event">nach Terminbeginn</string>
     <string name="preferences_real_event_colors">Echte Terminfarben verwenden</string>
     <string name="menu_info">Info</string>
     <string name="duplicate_label">Duplizieren</string>
@@ -349,11 +347,11 @@
     <string name="no_calendars_found">Bevor du einen Termin hinzufügen kannst, musst du mindestens einen Kalender auf deinem Gerät hinzufügen</string>
     <string name="add_calendar">Kalender hinzufügen</string>
     <string name="preferences_manage_notifications">Benachrichtigungen verwalten</string>
-    <string name="preferences_do_not_check_battery_optimization">Akku-Optimierung nicht überprüfen</string>
+    <string name="preferences_do_not_check_battery_optimization">Akkuoptimierung nicht prüfen</string>
     <string name="calendars">Kalender</string>
-    <string name="preferences_do_not_check_battery_optimization_summary">Verwendung auf eigene Gefahr! Benachrichtigungen werden nicht mehr funktionieren, Widgets werden nicht mehr aktualisiert und Hintergrunddienste werden abstürzen. Aber Sie werden nicht mehr gefragt, ob Sie den Hintergrunddienst aktivieren möchten.</string>
+    <string name="preferences_do_not_check_battery_optimization_summary">Verwendung auf eigene Gefahr! Benachrichtigungen funktionieren nicht mehr, das Widget wird nicht mehr aktualisiert und Hintergrunddienste stürzen ab. Dafür wird nicht mehr danach gefragt, ob der Hintergrunddienst aktiviert werden soll.</string>
     <string name="no_snooze_label">Kein</string>
-    <string name="discard_event_changes">Möchten Sie die Änderungen verwerfen?</string>
+    <string name="discard_event_changes">Änderungen wirklich verwerfen?</string>
     <string name="discard">Verwerfen</string>
     <string name="cancel">Abbrechen</string>
     <string name="hint_time_zone_search" msgid="804776560897143016">"Ländernamen eingeben"</string>
@@ -364,7 +362,7 @@
     <string name="copy_email" msgid="1084563757174121331">"E-Mail-Adresse kopieren"</string>
     <string name="copy_number" msgid="8860802152973030914">"Telefonnummer kopieren"</string>
     <string name="action_label" msgid="7172664623795021857">"Zurück"</string>
-    <string name="accessbility_suggestion_dropdown_opened" msgid="9015267358421989409">"Geöffnete Kontaktvorschläge"</string>
+    <string name="accessbility_suggestion_dropdown_opened" msgid="9015267358421989409">Kontaktvorschläge geöffnet</string>
     <string name="accessbility_suggestion_dropdown_closed" msgid="91481373431329121">"Keine Vorschläge verfügbar"</string>
     <string name="dropdown_delete_button_desc" msgid="4359394656487762022"><xliff:g id="contact">%s</xliff:g> aus der Empfängerliste entfernen</string>
     <string name="chips_action_copy" msgid="6984158516334578792">"Kopieren"</string>
@@ -373,4 +371,37 @@
     <string name="week_start_locale_default">Gebietsschema - Standard</string>
     <string name="cal_export_success">Termin erfolgreich exportiert</string>
     <string name="cal_export_error">Termin konnte nicht exportiert werden</string>
+    <string name="preferences_staggered_display_title">Versetzte Anzeige</string>
+    <string name="preferences_staggered_display_summary">Überlappende Termine in einer versetzten Anordnung anzeigen</string>
+    <string name="cal_export_calendar_title">Kalender exportieren</string>
+    <string name="cal_export_calendar_summary">Alle Termine aus einem Kalender in eine .ics-Datei exportieren</string>
+    <string name="cal_export_select_calendar_title">Zu exportierenden Kalender auswählen</string>
+    <string name="preferences_view_switch_buttons_summary">Zwischen Tag-, Wochen- und Monatsansicht in einem Klick umschalten (Monate werden im Titel abgekürzt)</string>
+    <string name="preferences_view_switch_buttons">Tasten in der Symbolleiste anzeigen</string>
+    <string name="month_widget_label">Kalender-Monatsansicht</string>
+    <string name="week_widget_label">Kalender-Wochenansicht</string>
+    <string name="month_widget_description">Zeigt den aktuellen Monat mit Terminen an</string>
+    <string name="week_widget_description">Zeigt die aktuelle Woche mit Terminen und Details an</string>
+    <string name="widget_no_title">(Kein Titel)</string>
+    <string name="widget_event_overflow">+%d weitere</string>
+    <string name="widget_configure_title">Widget-Kalender</string>
+    <string name="widget_configure_description">Die Kalender auswählen, deren Termine in diesem Widget angezeigt werden sollen:</string>
+    <string name="widget_configure_save">Speichern</string>
+    <string name="custom_reminder_label">Benutzerdefiniert …</string>
+    <string name="custom_reminder_title">Erinnerungszeit festlegen</string>
+    <string name="reminder_unit_minutes">Minuten</string>
+    <string name="reminder_unit_hours">Stunden</string>
+    <string name="reminder_unit_days">Tage</string>
+    <string name="reminder_unit_weeks">Wochen</string>
+    <string name="reminder_notification">Benachrichtigung</string>
+    <string name="reminder_email">E-Mail</string>
+    <string name="reminder_alarm">Alarm</string>
+    <string name="reminder_before">%1$s vorher</string>
+    <string name="reminder_after">%1$s danach</string>
+    <string name="reminder_email_suffix">als E-Mail</string>
+    <string name="event_status_canceled">Abgebrochen</string>
+    <string name="event_status_label">Status</string>
+    <string name="event_status_none">Kein Status</string>
+    <string name="event_status_confirmed">Bestätigt</string>
+    <string name="event_status_tentative">Vorläufig</string>
 </resources>
